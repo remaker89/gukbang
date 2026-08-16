@@ -402,6 +402,22 @@ body {
   color: var(--ink);
 }
 
+.ending-note {
+  margin-top: 28px;
+  padding: 16px 26px;
+  border: 2px dashed var(--red);
+  border-radius: 10px;
+  background: rgba(200, 16, 46, 0.06);
+  font-size: clamp(15px, 2vw, 19px);
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 520px;
+}
+
+.ending-note strong {
+  color: var(--red);
+}
+
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
