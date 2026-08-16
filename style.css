@@ -1,11 +1,15 @@
 :root {
+  --bg: #ffffff;
+  --bg-edge: #f3f1ec;
+  --ink: #17213a;
   --navy-950: #050b16;
-  --navy-900: #0a1526;
   --navy-800: #0f2038;
+  --red: #c8102e;
+  --red-deep: #96091f;
   --gold: #d8b45a;
   --gold-bright: #f0d488;
   --off-white: #f2eee2;
-  --danger: #c94f4f;
+  --danger: var(--red);
 }
 
 * { box-sizing: border-box; }
@@ -16,30 +20,35 @@ html, body {
 }
 
 body {
-  background: radial-gradient(circle at 50% 35%, var(--navy-800), var(--navy-950) 70%);
-  color: var(--off-white);
+  background: radial-gradient(circle at 50% 35%, var(--bg), var(--bg-edge) 75%);
+  color: var(--ink);
   font-family: "Jua", "Malgun Gothic", sans-serif;
   overflow: hidden;
   position: relative;
 }
 
-/* ---------- background emblem ---------- */
+/* ---------- background: emblem + sailing ships ---------- */
 .bg-layer {
   position: fixed;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
-  color: var(--gold);
-  opacity: 0.12;
+  color: var(--red);
+  opacity: 0.15;
   transition: transform 0.2s ease-out;
 }
 
+.emblem-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
 .emblem {
-  width: min(80vw, 800px);
-  height: min(80vw, 800px);
+  width: min(70vw, 700px);
+  height: min(70vw, 700px);
   animation: emblem-spin 90s linear infinite, emblem-float 8s ease-in-out infinite;
 }
 
@@ -51,6 +60,35 @@ body {
 @keyframes emblem-float {
   0%, 100% { margin-top: 0; }
   50% { margin-top: -18px; }
+}
+
+.ship {
+  position: absolute;
+  width: min(13vw, 170px);
+  height: auto;
+}
+
+.ship-1 {
+  top: 16%;
+  animation: sail-right 52s linear infinite;
+}
+
+.ship-2 {
+  top: 74%;
+  width: min(9vw, 120px);
+  transform: scaleX(-1);
+  animation: sail-left 68s linear infinite;
+  animation-delay: -20s;
+}
+
+@keyframes sail-right {
+  from { left: -20%; }
+  to { left: 120%; }
+}
+
+@keyframes sail-left {
+  from { left: 120%; }
+  to { left: -20%; }
 }
 
 /* ---------- main stage ---------- */
@@ -69,7 +107,7 @@ body {
 .eyebrow {
   letter-spacing: 0.3em;
   font-size: clamp(12px, 1.4vw, 16px);
-  color: var(--gold);
+  color: var(--red);
   margin: 0 0 12px;
 }
 
@@ -78,7 +116,8 @@ body {
   font-size: clamp(40px, 8vw, 96px);
   line-height: 1.15;
   margin: 0 0 48px;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  color: var(--ink);
+  text-shadow: 2px 2px 0 rgba(200, 16, 46, 0.12);
 }
 
 .button-row {
@@ -103,7 +142,7 @@ body {
   cursor: pointer;
   user-select: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
 .btn:hover {
@@ -119,7 +158,7 @@ body {
 .btn-no {
   background: var(--navy-800);
   color: var(--off-white);
-  border: 2px solid rgba(242, 238, 226, 0.25);
+  border: 2px solid rgba(15, 32, 56, 0.25);
 }
 
 .btn-no.dodging {
@@ -158,7 +197,7 @@ body {
   margin: 20px 0 0;
   min-height: 24px;
   font-size: clamp(14px, 1.6vw, 18px);
-  color: var(--gold-bright);
+  color: var(--red-deep);
 }
 
 .counter {
@@ -169,7 +208,7 @@ body {
   margin: 0;
   font-size: 13px;
   letter-spacing: 0.05em;
-  color: rgba(242, 238, 226, 0.5);
+  color: rgba(23, 33, 58, 0.45);
   z-index: 1;
 }
 
@@ -180,7 +219,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -245,14 +284,14 @@ body {
   justify-content: center;
   text-align: center;
   padding: 32px;
-  background: radial-gradient(circle at 50% 30%, var(--navy-800), var(--navy-950) 75%);
+  background: radial-gradient(circle at 50% 30%, var(--bg), var(--bg-edge) 75%);
   animation: fade-in 0.4s ease;
 }
 
 .ending-title {
   font-family: "Black Han Sans", sans-serif;
   font-size: clamp(36px, 7vw, 72px);
-  color: var(--gold-bright);
+  color: var(--red);
   margin: 0 0 20px;
 }
 
@@ -260,7 +299,7 @@ body {
   font-size: clamp(16px, 2.2vw, 22px);
   line-height: 1.7;
   max-width: 640px;
-  color: var(--off-white);
+  color: var(--ink);
 }
 
 @keyframes fade-in {
