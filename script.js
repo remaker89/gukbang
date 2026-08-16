@@ -10,7 +10,7 @@
   const bgLayer = document.getElementById('bgLayer');
 
   const FORCE_ENDING_AT = 7;
-  const STAGE_THRESHOLDS = [0, 2, 4, 6]; // attempts required to reach each stage index
+  const STAGE_THRESHOLDS = [0, 1, 2, 3, 4]; // attempts required to reach each stage index
 
   const state = { attempts: 0, stageIndex: 0 };
   let finished = false;
@@ -48,11 +48,15 @@
     return idx;
   }
 
-  function registerAttempt() {
+  function registerAttempt(customTaunt) {
     if (finished) return true;
     state.attempts += 1;
     updateCounter();
-    randomTaunt();
+    if (customTaunt) {
+      setTaunt(customTaunt);
+    } else {
+      randomTaunt();
+    }
 
     if (state.attempts >= FORCE_ENDING_AT) {
       showForcedEnding();
@@ -134,12 +138,69 @@
     holdInterval = null;
     noProgress.style.width = '0%';
     if (failed) {
-      setTaunt('앗, 조금 모자랐습니다! 처음부터 다시...');
-      registerAttempt();
+      registerAttempt('앗, 조금 모자랐습니다! 처음부터 다시...');
     }
   }
 
-  // ---------- stage 2: swap positions (+ confusing color swap) ----------
+  // ---------- stage 2: terms-of-service scroll + checkbox gauntlet ----------
+  function showTosModal() {
+    const checkLabels = [
+      '본인은 신체 건강한 대한민국 국민(또는 이에 준하는 자)임에 동의합니다.',
+      '본인은 "아니오"가 이론상으로만 존재하는 선택지임에 동의합니다.',
+      '부모님, 애인, 반려동물을 대신하여 본인이 일괄 동의합니다. (실제로 물어보지는 않았습니다)',
+      '이 팝업이 뜬 시점에서 이미 늦었다는 사실에 동의합니다.',
+      '이 약관을 정말로 끝까지 다 읽었습니다. (안 읽으셨어도 체크는 하셔야 합니다)',
+    ];
+
+    modalRoot.innerHTML = `
+      <div class="modal-overlay">
+        <div class="tos-dialog">
+          <div class="tos-dialog-title">입대 서비스 이용약관 동의</div>
+          <div class="tos-scroll" id="tosScroll">
+            <p class="tos-clause"><strong>제1조 (목적)</strong> 이 약관은 이용자가 "아니오"를 선택하고자 할 때 적용되는 절차와 조건을 정함을 목적으로 한다.</p>
+            <p class="tos-clause"><strong>제2조 (동의의 추정)</strong> 이용자가 이 창을 닫지 않고 일정 시간 바라보는 경우, 본 약관 전체에 실질적으로 동의한 것으로 추정한다.</p>
+            <label class="tos-check"><input type="checkbox" data-tos-check="0"><span>${checkLabels[0]}</span></label>
+            <p class="tos-clause"><strong>제3조 (적용 범위)</strong> 본 약관은 이용자 본인은 물론, 부모님, 애인, 반려동물, 옆집 강아지에게도 동일하게 적용된다.</p>
+            <p class="tos-clause"><strong>제4조 (선택지의 성질)</strong> "아니오"는 화면에 표시되어 있으나, 이는 시각적 장식에 가까우며 실제 기능을 보장하지 않는다.</p>
+            <label class="tos-check"><input type="checkbox" data-tos-check="1"><span>${checkLabels[1]}</span></label>
+            <p class="tos-clause"><strong>제5조 (대리 동의)</strong> 이용자는 본인 외 관계인의 동의 절차를 생략하고 일괄 동의할 권한을 본 서비스에 위임한 것으로 본다.</p>
+            <label class="tos-check"><input type="checkbox" data-tos-check="2"><span>${checkLabels[2]}</span></label>
+            <p class="tos-clause"><strong>제6조 (취소 및 철회)</strong> 동의 이후의 취소, 철회, 재고, 후회는 모두 감정의 영역으로 분류되며 시스템적으로 처리되지 않는다.</p>
+            <p class="tos-clause"><strong>제7조 (고지 시점)</strong> 본 팝업이 화면에 노출된 시점을 기준으로, 이미 결정은 내려진 것으로 본다.</p>
+            <label class="tos-check"><input type="checkbox" data-tos-check="3"><span>${checkLabels[3]}</span></label>
+            <p class="tos-clause"><strong>제8조 (분쟁 해결)</strong> 본 약관과 관련한 모든 해석상 다툼은 이용자에게 불리한 방향으로 해결함을 원칙으로 한다.</p>
+            <p class="tos-clause"><strong>제9조 (최종 확인)</strong> 여기까지 스크롤하셨다면, 이용자는 이미 이 약관을 정독할 의지가 있었던 것으로 간주된다.</p>
+            <label class="tos-check"><input type="checkbox" data-tos-check="4"><span>${checkLabels[4]}</span></label>
+            <p class="tos-clause tos-clause-end">끝까지 읽어주셔서 감사합니다. 물론 안 읽으셨어도 상관은 없습니다.</p>
+          </div>
+          <div class="tos-footer">
+            <span class="tos-progress" id="tosProgress">0 / 5 동의함</span>
+            <button type="button" class="tos-confirm" id="tosConfirmBtn" disabled>전체 동의하고 계속하기</button>
+          </div>
+        </div>
+      </div>`;
+
+    const checks = Array.from(modalRoot.querySelectorAll('[data-tos-check]'));
+    const progress = document.getElementById('tosProgress');
+    const confirmBtn = document.getElementById('tosConfirmBtn');
+
+    function refresh() {
+      const checked = checks.filter((c) => c.checked).length;
+      progress.textContent = `${checked} / ${checks.length} 동의함`;
+      confirmBtn.disabled = checked < checks.length;
+    }
+
+    checks.forEach((c) => c.addEventListener('change', refresh));
+    refresh();
+
+    confirmBtn.addEventListener('click', () => {
+      if (confirmBtn.disabled) return;
+      modalRoot.innerHTML = '';
+      registerAttempt('다 동의하셨네요. 그래도 "아니오"는 안 됩니다.');
+    });
+  }
+
+  // ---------- stage 3: swap positions (+ confusing color swap) ----------
   function swapButtons() {
     if (buttonRow.children[0] === noBtn) {
       buttonRow.appendChild(noBtn);
@@ -147,10 +208,9 @@
       buttonRow.insertBefore(noBtn, yesBtn);
     }
     noBtn.classList.toggle('gold-swap');
-    setTaunt('어? 방금 뭔가 바뀐 것 같은데...');
   }
 
-  // ---------- stage 3: fake system modal ----------
+  // ---------- stage 4: fake system modal ----------
   function showFakeModal() {
     const msg = modalMessages[Math.floor(Math.random() * modalMessages.length)];
     modalRoot.innerHTML = `
@@ -169,10 +229,11 @@
 
   // ---------- stage handlers ----------
   const TRICKS = [
-    { onAttempt: () => { relocateNoButton(); registerAttempt(); } },       // 0: dodge
-    { onAttempt: () => { startHold(); } },                                  // 1: long-press
-    { onAttempt: () => { swapButtons(); registerAttempt(); } },             // 2: swap
-    { onAttempt: () => { if (!registerAttempt()) showFakeModal(); } },      // 3: fake modal
+    { onAttempt: () => { relocateNoButton(); registerAttempt(); } },                          // 0: dodge
+    { onAttempt: () => { startHold(); } },                                                     // 1: long-press
+    { onAttempt: () => { showTosModal(); } },                                                  // 2: terms-of-service gauntlet
+    { onAttempt: () => { swapButtons(); registerAttempt('어? 방금 뭔가 바뀐 것 같은데...'); } }, // 3: swap
+    { onAttempt: () => { if (!registerAttempt()) showFakeModal(); } },                         // 4: fake modal
   ];
 
   function applyStage(idx) {
