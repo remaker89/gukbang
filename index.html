@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>입대를 하시겠습니까?</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-layer" id="bgLayer" aria-hidden="true">
+    <svg class="emblem" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="4"/>
+      <circle cx="200" cy="200" r="170" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M200 60 L212 96 L250 96 L219 118 L231 154 L200 132 L169 154 L181 118 L150 96 L188 96 Z" fill="currentColor"/>
+      <line x1="200" y1="150" x2="200" y2="300" stroke="currentColor" stroke-width="10"/>
+      <circle cx="200" cy="150" r="16" fill="none" stroke="currentColor" stroke-width="8"/>
+      <path d="M120 230 C120 280 160 310 200 310 C240 310 280 280 280 230" fill="none" stroke="currentColor" stroke-width="10"/>
+      <line x1="150" y1="205" x2="250" y2="205" stroke="currentColor" stroke-width="8"/>
+    </svg>
+  </div>
+
+  <main class="stage" id="stage">
+    <p class="eyebrow">[ 국방부 긴급 통지 ]</p>
+    <h1 class="question">입대를<br>하시겠습니까?</h1>
+
+    <div class="button-row" id="buttonRow">
+      <button type="button" class="btn btn-yes" id="yesBtn">예</button>
+      <button type="button" class="btn btn-no" id="noBtn">
+        <span class="btn-progress" id="noProgress"></span>
+        <span class="btn-label">아니오</span>
+      </button>
+    </div>
+
+    <p class="taunt" id="taunt">&nbsp;</p>
+    <p class="counter" id="counter">시도 횟수: 0회</p>
+  </main>
+
+  <div class="modal-root" id="modalRoot"></div>
+  <div class="ending-root" id="endingRoot"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
