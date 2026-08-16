@@ -132,6 +132,13 @@ body {
   border-color: var(--danger);
 }
 
+.btn-no.gold-swap {
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: var(--navy-950);
+  border-color: transparent;
+  font-weight: bold;
+}
+
 .btn-progress {
   position: absolute;
   inset: 0;

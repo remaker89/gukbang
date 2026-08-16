@@ -18,10 +18,7 @@
   const taunts = [
     '국방부에서 확인 중입니다...',
     '병무청이 지켜보고 있습니다.',
-    '부모님이 서운해하십니다.',
-    '이미 신체검사 예약이 잡혔습니다.',
     '도망칠 수 없습니다.',
-    '대한민국 남아라면 국방의 의무를.',
     '다시 시도해보세요. (안 될 겁니다)',
   ];
 
@@ -142,13 +139,14 @@
     }
   }
 
-  // ---------- stage 2: swap positions ----------
+  // ---------- stage 2: swap positions (+ confusing color swap) ----------
   function swapButtons() {
     if (buttonRow.children[0] === noBtn) {
       buttonRow.appendChild(noBtn);
     } else {
       buttonRow.insertBefore(noBtn, yesBtn);
     }
+    noBtn.classList.toggle('gold-swap');
     setTaunt('어? 방금 뭔가 바뀐 것 같은데...');
   }
 
@@ -220,7 +218,7 @@
         <h2 class="ending-title">입영을 진심으로 환영합니다</h2>
         <div class="ending-body">
           선택하신 순간, 이미 결정은 내려져 있었습니다.<br>
-          신체 건강한 대한민국의 아들이여, 국방의 의무를 다하러 갈 시간입니다.<br><br>
+          미래의 간호장교여, 국방의 의무를 다하러 갈 시간입니다.<br><br>
           (부모님께는 알아서 전화드리세요.)
         </div>
       </div>`;
